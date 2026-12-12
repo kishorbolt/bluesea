@@ -27,9 +27,9 @@ export interface WhyChooseItem {
 export const WHATSAPP_NUMBER = "919739999145";
 export const PHONE_DISPLAY = "+91 97399 99145";
 export const PHONE_HREF = "tel:+919739999145";
-export const GOOGLE_BUSINESS_URL = "https://share.google/K0ovrF1ezGaftTUnB";
+export const GOOGLE_BUSINESS_URL = "https://maps.app.goo.gl/Nb5v7QBJJfYjDUrR8";
 export const GOOGLE_MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=INDHU+ENTERPRISES,+Rajakal,+Tamil+Nadu+635808,+India&output=embed";
+  "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s5641614553777925516";
 
 /**
  * Placeholder canonical base URL until the confirmed production domain is set

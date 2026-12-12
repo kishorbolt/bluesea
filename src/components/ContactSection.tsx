@@ -4,14 +4,18 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   AlertCircle,
+  ExternalLink,
   MapPin,
   MessageCircle,
+  Navigation,
   Phone,
   Send,
 } from "lucide-react";
 import {
   buildWhatsAppUrl,
   COMPANY_INFO,
+  GOOGLE_BUSINESS_URL,
+  GOOGLE_MAPS_EMBED_URL,
   PHONE_DISPLAY,
   PHONE_HREF,
   SERVICES,
@@ -195,6 +199,35 @@ export default function ContactSection() {
                   Open
                 </span>
               </a>
+
+              {/* Responsive Google Maps Embed in Contact Section */}
+              <div className="rounded-xl bg-white border border-[#102A43]/10 shadow-sm overflow-hidden">
+                <div className="px-4 py-3 border-b border-[#102A43]/10 flex items-center justify-between gap-3">
+                  <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#102A43]">
+                    Exact Site Location
+                  </span>
+                  <a
+                    href={GOOGLE_BUSINESS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C83232] hover:text-[#102A43] transition-colors"
+                  >
+                    <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Get Directions</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+                <div className="w-full h-56 sm:h-64 bg-[#F3F6F8]">
+                  <iframe
+                    title={`${COMPANY_INFO.name} Location Map — ${COMPANY_INFO.addressPlain}`}
+                    src={GOOGLE_MAPS_EMBED_URL}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="w-full h-full border-0"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
             </div>
           </motion.div>
 
