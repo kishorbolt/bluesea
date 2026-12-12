@@ -13,7 +13,7 @@ import {
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const whatsappHref = buildWhatsAppUrl(
-    "Hello INDHU ENTERPRISES, I would like to get in touch regarding a structural steel project."
+    "Hello INDHU ENTERPRISES • Rajakal, I would like to get in touch regarding a structural steel project."
   );
 
   return (
@@ -37,7 +37,7 @@ export default function Footer() {
             </h2>
             <p className="mt-2.5 text-sm text-white/75 leading-relaxed max-w-sm">
               Heavy Structural Steel Fabrication &amp; Erection Works based in
-              Rajakal, Tamil Nadu, India—delivering industrial steel structures,
+              Kallari Mount, Rajakal, Tamil Nadu, India—delivering industrial steel structures,
               frameworks, and roofing works with quality and precision.
             </p>
           </div>
@@ -134,7 +134,7 @@ export default function Footer() {
           <p>
             &copy; {currentYear} {COMPANY_INFO.name}. All rights reserved.
           </p>
-          <p>Rajakal, Tamil Nadu – 635808, India</p>
+          <p>{COMPANY_INFO.address}</p>
         </div>
       </div>
     </footer>

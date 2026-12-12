@@ -7,7 +7,7 @@ import { buildWhatsAppUrl } from "@/data/site";
 
 export default function CtaSection() {
   const discussHref = buildWhatsAppUrl(
-    "Hello INDHU ENTERPRISES, I have a structural steel fabrication or erection requirement and would like to discuss my project."
+    "Hello INDHU ENTERPRISES • Rajakal, I have a structural steel fabrication or erection requirement and would like to discuss my project."
   );
 
   return (

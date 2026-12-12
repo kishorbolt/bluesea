@@ -27,9 +27,10 @@ export interface WhyChooseItem {
 export const WHATSAPP_NUMBER = "919739999145";
 export const PHONE_DISPLAY = "+91 97399 99145";
 export const PHONE_HREF = "tel:+919739999145";
-export const GOOGLE_BUSINESS_URL = "https://maps.app.goo.gl/Nb5v7QBJJfYjDUrR8";
+export const GOOGLE_BUSINESS_URL =
+  "https://maps.app.goo.gl/TWRbCv5p87ymVb1z9?g_st=aw";
 export const GOOGLE_MAPS_EMBED_URL =
-  "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s5641614553777925516";
+  "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s13805610844435844939";
 
 /**
  * Placeholder canonical base URL until the confirmed production domain is set
@@ -40,20 +41,20 @@ export const SITE_URL =
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMessage =
-    "Hello INDHU ENTERPRISES, I would like to discuss a heavy structural steel fabrication or erection requirement.";
+    "Hello INDHU ENTERPRISES • Rajakal, I would like to discuss a heavy structural steel fabrication or erection requirement.";
   const text = encodeURIComponent(message || defaultMessage);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
 
 export const COMPANY_INFO = {
-  name: "INDHU ENTERPRISES",
+  name: "INDHU ENTERPRISES • Rajakal",
   tagline: "Engineering Strength. Building the Future.",
   specialty: "Heavy Structural Steel Fabrication & Erection Works",
-  address: "Rajakal, Tamil Nadu – 635808, India",
-  addressPlain: "Rajakal, Tamil Nadu 635808, India",
+  address: "Kallari Mount, Rajakal, Tamil Nadu – 635808, India",
+  addressPlain: "Kallari Mount, Rajakal, Tamil Nadu 635808, India",
   logoSrc: "/indhu enterprices logo.png",
   logoAlt:
-    "INDHU ENTERPRISES logo — Heavy Structural Steel Fabrication and Erection Works",
+    "INDHU ENTERPRISES • Rajakal logo — Heavy Structural Steel Fabrication and Erection Works",
 } as const;
 
 export const NAV_LINKS = [

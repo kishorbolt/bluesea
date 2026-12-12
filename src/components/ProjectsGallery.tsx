@@ -307,7 +307,7 @@ export default function ProjectsGallery() {
 
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello INDHU ENTERPRISES, I am interested in structural steel works similar to ${activeProject.title} (${activeProject.category}).`
+                    `Hello INDHU ENTERPRISES • Rajakal, I am interested in structural steel works similar to ${activeProject.title} (${activeProject.category}).`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

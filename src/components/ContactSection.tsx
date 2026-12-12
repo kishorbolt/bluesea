@@ -93,7 +93,7 @@ export default function ContactSection() {
     }
 
     const message = [
-      "New Project Enquiry — INDHU ENTERPRISES",
+      "New Project Enquiry — INDHU ENTERPRISES • Rajakal",
       "",
       `Full Name: ${form.fullName.trim()}`,
       `Phone Number: ${form.phone.trim()}`,
@@ -110,7 +110,7 @@ export default function ContactSection() {
   };
 
   const directWhatsAppHref = buildWhatsAppUrl(
-    "Hello INDHU ENTERPRISES, I would like to enquire about your structural steel fabrication and erection services."
+    "Hello INDHU ENTERPRISES • Rajakal, I would like to enquire about your structural steel fabrication and erection services."
   );
 
   return (

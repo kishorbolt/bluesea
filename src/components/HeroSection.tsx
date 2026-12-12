@@ -17,7 +17,7 @@ export default function HeroSection() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
 
   const quoteHref = buildWhatsAppUrl(
-    "Hello INDHU ENTERPRISES, I would like to discuss a structural steel project and request a quote."
+    "Hello INDHU ENTERPRISES • Rajakal, I would like to discuss a structural steel project and request a quote."
   );
 
   return (
@@ -33,7 +33,7 @@ export default function HeroSection() {
       >
         <Image
           src="/our project 1.png"
-          alt="Wide-span heavy structural steel warehouse framework built by INDHU ENTERPRISES"
+          alt="Wide-span heavy structural steel warehouse framework built by INDHU ENTERPRISES • Rajakal"
           fill
           priority
           sizes="100vw"
@@ -64,7 +64,7 @@ export default function HeroSection() {
               className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold tracking-[0.16em] uppercase text-white/95 mb-6"
             >
               <span className="w-2 h-2 rounded-full bg-[#C83232]" />
-              <span>{COMPANY_INFO.name} • Rajakal, Tamil Nadu</span>
+              <span>{COMPANY_INFO.name}, Tamil Nadu</span>
             </motion.div>
 
             <motion.h1

@@ -26,10 +26,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title:
-    "INDHU ENTERPRISES | Heavy Structural Steel Fabrication & Erection Works",
+    "INDHU ENTERPRISES • Rajakal | Heavy Structural Steel Fabrication & Erection Works",
   description:
-    "INDHU ENTERPRISES in Rajakal, Tamil Nadu delivers heavy structural steel fabrication, structural steel erection, industrial steel structures, steel framework works, and roofing & structural works.",
+    "INDHU ENTERPRISES • Rajakal in Kallari Mount, Rajakal, Tamil Nadu delivers heavy structural steel fabrication, structural steel erection, industrial steel structures, steel framework works, and roofing & structural works.",
   keywords: [
+    "INDHU ENTERPRISES • Rajakal",
     "INDHU ENTERPRISES",
     "Heavy Structural Steel Fabrication",
     "Structural Steel Erection",
@@ -52,24 +53,24 @@ export const metadata: Metadata = {
     url: "/",
     siteName: COMPANY_INFO.name,
     title:
-      "INDHU ENTERPRISES | Heavy Structural Steel Fabrication & Erection Works",
+      "INDHU ENTERPRISES • Rajakal | Heavy Structural Steel Fabrication & Erection Works",
     description:
-      "Delivering Heavy Structural Steel Fabrication & Erection Works in Rajakal, Tamil Nadu with a commitment to quality and precision.",
+      "Delivering Heavy Structural Steel Fabrication & Erection Works in Kallari Mount, Rajakal, Tamil Nadu with a commitment to quality and precision.",
     images: [
       {
         url: "/our project 1.png",
         width: 1600,
         height: 1200,
-        alt: "INDHU ENTERPRISES — Heavy Structural Steel Framework Project",
+        alt: "INDHU ENTERPRISES • Rajakal — Heavy Structural Steel Framework Project",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "INDHU ENTERPRISES | Heavy Structural Steel Fabrication & Erection",
+      "INDHU ENTERPRISES • Rajakal | Heavy Structural Steel Fabrication & Erection",
     description:
-      "Heavy Structural Steel Fabrication & Erection Works based in Rajakal, Tamil Nadu, India.",
+      "Heavy Structural Steel Fabrication & Erection Works based in Kallari Mount, Rajakal, Tamil Nadu, India.",
     images: ["/our project 1.png"],
   },
   robots: {
@@ -96,7 +97,7 @@ const localBusinessSchema = {
   hasMap: GOOGLE_BUSINESS_URL,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Rajakal",
+    streetAddress: "Kallari Mount, Rajakal",
     addressLocality: "Rajakal",
     addressRegion: "Tamil Nadu",
     postalCode: "635808",

@@ -53,7 +53,7 @@ export default function AboutSection() {
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/our project 3.jpeg"
-                  alt="CNC plasma steel cutting operation at INDHU ENTERPRISES workshop"
+                  alt="CNC plasma steel cutting operation at INDHU ENTERPRISES • Rajakal workshop"
                   fill
                   sizes="240px"
                   className="object-cover"
@@ -88,7 +88,7 @@ export default function AboutSection() {
                 {COMPANY_INFO.name}
               </strong>{" "}
               is a structural engineering and industrial steel contracting firm
-              based in Rajakal, Tamil Nadu, India, specializing in{" "}
+              based in Kallari Mount, Rajakal, Tamil Nadu, India, specializing in{" "}
               <strong className="font-semibold text-[#102A43]">
                 Heavy Structural Steel Fabrication &amp; Erection Works
               </strong>
