@@ -17,7 +17,7 @@ export default function HeroSection() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
 
   const quoteHref = buildWhatsAppUrl(
-    "Hello BLUE SEA INFRASTRUCTURE, I would like to discuss a structural steel project and request a quote."
+    "Hello INDHU ENTERPRISES, I would like to discuss a structural steel project and request a quote."
   );
 
   return (
@@ -33,7 +33,7 @@ export default function HeroSection() {
       >
         <Image
           src="/our project 1.png"
-          alt="Wide-span heavy structural steel warehouse framework built by BLUE SEA INFRASTRUCTURE"
+          alt="Wide-span heavy structural steel warehouse framework built by INDHU ENTERPRISES"
           fill
           priority
           sizes="100vw"

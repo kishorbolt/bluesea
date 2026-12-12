@@ -41,7 +41,7 @@ export default function ServicesSection() {
                 : "lg:col-span-2";
 
             const whatsappHref = buildWhatsAppUrl(
-              `Hello BLUE SEA INFRASTRUCTURE, I would like to enquire about ${service.title}.`
+              `Hello INDHU ENTERPRISES, I would like to enquire about ${service.title}.`
             );
 
             return (

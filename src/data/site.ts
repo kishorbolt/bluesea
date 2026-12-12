@@ -29,7 +29,7 @@ export const PHONE_DISPLAY = "+91 97399 99145";
 export const PHONE_HREF = "tel:+919739999145";
 export const GOOGLE_BUSINESS_URL = "https://share.google/K0ovrF1ezGaftTUnB";
 export const GOOGLE_MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=BLUE+SEA+INFRASTRUCTURE,+Rajakal,+Tamil+Nadu+635808,+India&output=embed";
+  "https://www.google.com/maps?q=INDHU+ENTERPRISES,+Rajakal,+Tamil+Nadu+635808,+India&output=embed";
 
 /**
  * Placeholder canonical base URL until the confirmed production domain is set
@@ -40,20 +40,20 @@ export const SITE_URL =
 
 export function buildWhatsAppUrl(message?: string): string {
   const defaultMessage =
-    "Hello BLUE SEA INFRASTRUCTURE, I would like to discuss a heavy structural steel fabrication or erection requirement.";
+    "Hello INDHU ENTERPRISES, I would like to discuss a heavy structural steel fabrication or erection requirement.";
   const text = encodeURIComponent(message || defaultMessage);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 }
 
 export const COMPANY_INFO = {
-  name: "BLUE SEA INFRASTRUCTURE",
+  name: "INDHU ENTERPRISES",
   tagline: "Engineering Strength. Building the Future.",
   specialty: "Heavy Structural Steel Fabrication & Erection Works",
   address: "Rajakal, Tamil Nadu – 635808, India",
   addressPlain: "Rajakal, Tamil Nadu 635808, India",
-  logoSrc: "/bluesea logo.png",
+  logoSrc: "/indhu enterprices logo.png",
   logoAlt:
-    "BLUE SEA INFRASTRUCTURE logo — Heavy Structural Steel Fabrication and Erection Works",
+    "INDHU ENTERPRISES logo — Heavy Structural Steel Fabrication and Erection Works",
 } as const;
 
 export const NAV_LINKS = [

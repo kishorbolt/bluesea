@@ -32,7 +32,7 @@ export default function Navbar() {
   }, []);
 
   const quoteHref = buildWhatsAppUrl(
-    "Hello BLUE SEA INFRASTRUCTURE, I would like to request a quote for structural steel fabrication / erection works."
+    "Hello INDHU ENTERPRISES, I would like to request a quote for structural steel fabrication / erection works."
   );
 
   return (
@@ -70,7 +70,7 @@ export default function Navbar() {
           <a
             href="#home"
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#315B7D] rounded"
-            aria-label="BLUE SEA INFRASTRUCTURE Home"
+            aria-label="INDHU ENTERPRISES Home"
           >
             <Image
               src={COMPANY_INFO.logoSrc}

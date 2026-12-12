@@ -50,7 +50,7 @@ export default function MapSection() {
       {/* Full-width interactive Google Map */}
       <div className="w-full h-[380px] sm:h-[440px] bg-[#F3F6F8] border-t border-[#102A43]/10">
         <iframe
-          title="BLUE SEA INFRASTRUCTURE — Rajakal, Tamil Nadu 635808, India"
+          title="INDHU ENTERPRISES — Rajakal, Tamil Nadu 635808, India"
           src={GOOGLE_MAPS_EMBED_URL}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

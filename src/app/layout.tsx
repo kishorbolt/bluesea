@@ -26,11 +26,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title:
-    "BLUE SEA INFRASTRUCTURE | Heavy Structural Steel Fabrication & Erection Works",
+    "INDHU ENTERPRISES | Heavy Structural Steel Fabrication & Erection Works",
   description:
-    "BLUE SEA INFRASTRUCTURE in Rajakal, Tamil Nadu delivers heavy structural steel fabrication, structural steel erection, industrial steel structures, steel framework works, and roofing & structural works.",
+    "INDHU ENTERPRISES in Rajakal, Tamil Nadu delivers heavy structural steel fabrication, structural steel erection, industrial steel structures, steel framework works, and roofing & structural works.",
   keywords: [
-    "BLUE SEA INFRASTRUCTURE",
+    "INDHU ENTERPRISES",
     "Heavy Structural Steel Fabrication",
     "Structural Steel Erection",
     "Industrial Steel Structures",
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: "/bluesea logo.png",
-    apple: "/bluesea logo.png",
+    icon: "/indhu enterprices logo.png",
+    apple: "/indhu enterprices logo.png",
   },
   openGraph: {
     type: "website",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: COMPANY_INFO.name,
     title:
-      "BLUE SEA INFRASTRUCTURE | Heavy Structural Steel Fabrication & Erection Works",
+      "INDHU ENTERPRISES | Heavy Structural Steel Fabrication & Erection Works",
     description:
       "Delivering Heavy Structural Steel Fabrication & Erection Works in Rajakal, Tamil Nadu with a commitment to quality and precision.",
     images: [
@@ -60,14 +60,14 @@ export const metadata: Metadata = {
         url: "/our project 1.png",
         width: 1600,
         height: 1200,
-        alt: "BLUE SEA INFRASTRUCTURE — Heavy Structural Steel Framework Project",
+        alt: "INDHU ENTERPRISES — Heavy Structural Steel Framework Project",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "BLUE SEA INFRASTRUCTURE | Heavy Structural Steel Fabrication & Erection",
+      "INDHU ENTERPRISES | Heavy Structural Steel Fabrication & Erection",
     description:
       "Heavy Structural Steel Fabrication & Erection Works based in Rajakal, Tamil Nadu, India.",
     images: ["/our project 1.png"],
@@ -92,7 +92,7 @@ const localBusinessSchema = {
   url: SITE_URL,
   telephone: PHONE_DISPLAY,
   image: `${SITE_URL}/our%20project%201.png`,
-  logo: `${SITE_URL}/bluesea%20logo.png`,
+  logo: `${SITE_URL}/indhu%20enterprices%20logo.png`,
   hasMap: GOOGLE_BUSINESS_URL,
   address: {
     "@type": "PostalAddress",

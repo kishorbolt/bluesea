@@ -53,7 +53,7 @@ export default function AboutSection() {
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/our project 3.jpeg"
-                  alt="CNC plasma steel cutting operation at BLUE SEA INFRASTRUCTURE workshop"
+                  alt="CNC plasma steel cutting operation at INDHU ENTERPRISES workshop"
                   fill
                   sizes="240px"
                   className="object-cover"

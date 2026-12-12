@@ -13,7 +13,7 @@ import {
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const whatsappHref = buildWhatsAppUrl(
-    "Hello BLUE SEA INFRASTRUCTURE, I would like to get in touch regarding a structural steel project."
+    "Hello INDHU ENTERPRISES, I would like to get in touch regarding a structural steel project."
   );
 
   return (
