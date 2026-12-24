@@ -11,6 +11,7 @@ import {
   PHONE_DISPLAY,
   PHONE_HREF,
 } from "@/data/site";
+import { LOGO_ASSET_META } from "@/data/imageMeta";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -75,8 +76,12 @@ export default function Navbar() {
             <Image
               src={COMPANY_INFO.logoSrc}
               alt={COMPANY_INFO.logoAlt}
-              width={230}
-              height={76}
+              width={225}
+              height={75}
+              sizes="(max-width: 640px) 168px, 225px"
+              quality={90}
+              placeholder="blur"
+              blurDataURL={LOGO_ASSET_META.blurDataURL}
               priority
               className="h-12 sm:h-14 w-auto object-contain"
             />

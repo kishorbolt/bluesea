@@ -1,38 +1,68 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Building2,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Expand,
   MessageCircle,
+  Scale,
+  Search,
   X,
 } from "lucide-react";
 import { buildWhatsAppUrl, PROJECTS, type ProjectItem } from "@/data/site";
+import ProjectImage from "@/components/ProjectImage";
+
+function getDisplayTitle(project: ProjectItem): string {
+  if (project.projectName.trim()) {
+    return project.projectName;
+  }
+  return project.sno ? `Project S.No ${project.sno}` : `Project ${project.code}`;
+}
 
 export default function ProjectsGallery() {
+  const [searchQuery, setSearchQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return PROJECTS;
+    return PROJECTS.filter(
+      (p) =>
+        p.projectName.toLowerCase().includes(q) ||
+        p.clientName.toLowerCase().includes(q) ||
+        p.qty.toLowerCase().includes(q) ||
+        p.duration.toLowerCase().includes(q) ||
+        p.sno.toLowerCase().includes(q) ||
+        p.code.includes(q)
+    );
+  }, [searchQuery]);
+
   const activeProject: ProjectItem | null =
-    activeIndex !== null ? PROJECTS[activeIndex] : null;
+    activeIndex !== null ? (filteredProjects[activeIndex] ?? null) : null;
 
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
 
   const showPrev = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + PROJECTS.length) % PROJECTS.length
+      prev === null || filteredProjects.length === 0
+        ? null
+        : (prev - 1 + filteredProjects.length) % filteredProjects.length
     );
-  }, []);
+  }, [filteredProjects.length]);
 
   const showNext = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? null : (prev + 1) % PROJECTS.length
+      prev === null || filteredProjects.length === 0
+        ? null
+        : (prev + 1) % filteredProjects.length
     );
-  }, []);
+  }, [filteredProjects.length]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -65,7 +95,6 @@ export default function ProjectsGallery() {
     const diffX = endX - touchStartX.current;
     const diffY = endY - touchStartY.current;
 
-    // Trigger swipe only when horizontal gesture clearly dominates vertical scroll
     if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
       if (diffX > 0) {
         showPrev();
@@ -82,7 +111,7 @@ export default function ProjectsGallery() {
     <section id="projects" className="py-20 sm:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -94,106 +123,160 @@ export default function ProjectsGallery() {
               Our Projects
             </span>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-[#102A43] leading-[1.08]">
-              Structural Steel Portfolio
+              Completed Structural Steel Portfolio
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#102A43]/75 leading-relaxed">
-              Explore 12 documented fabrication and site erection works spanning
-              wide-span industrial sheds, heavy plate girders, CNC fabrication,
-              multi-storey steel skeletons, and crane-erected frameworks.
+              Verified structural steel fabrication and erection works delivered
+              across industrial plants, institutions, hospitals, commercial hubs,
+              and infrastructure facilities.
             </p>
           </motion.div>
 
-          <div className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-md bg-[#F3F6F8] border border-[#102A43]/10 text-xs font-mono-tech font-semibold text-[#102A43]">
-            <span className="w-2 h-2 rounded-full bg-[#C83232]" />
-            <span>12 PROJECT PHOTOGRAPHS • CLICK TO EXPAND</span>
+          {/* Search & Project Counter */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <div className="relative flex-1 sm:w-72">
+              <Search
+                className="w-4 h-4 text-[#102A43]/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setActiveIndex(null);
+                }}
+                placeholder="Search project or client..."
+                aria-label="Filter projects by name or client"
+                className="w-full rounded-md border border-[#102A43]/15 bg-[#F3F6F8] focus:bg-white pl-10 pr-4 py-2.5 text-sm text-[#102A43] placeholder:text-[#102A43]/45 focus:outline-none focus:ring-2 focus:ring-[#315B7D]/25 focus:border-[#315B7D] transition-colors"
+              />
+            </div>
+
+            <div className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#F3F6F8] border border-[#102A43]/10 text-xs font-mono-tech font-semibold text-[#102A43] shrink-0">
+              <span className="w-2 h-2 rounded-full bg-[#C83232]" />
+              <span>
+                {filteredProjects.length} / {PROJECTS.length} PROJECTS
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* 12-Project Responsive Grid */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {PROJECTS.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.45, delay: (index % 3) * 0.06 }}
-              className="group rounded-xl overflow-hidden bg-white border border-[#102A43]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+        {/* Projects Grid */}
+        {filteredProjects.length === 0 ? (
+          <div className="mt-12 rounded-xl border border-[#102A43]/10 bg-[#F3F6F8] p-10 text-center">
+            <p className="text-base font-semibold text-[#102A43]">
+              No matching projects found for &ldquo;{searchQuery}&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="mt-4 inline-flex items-center rounded-md bg-[#102A43] hover:bg-[#315B7D] text-white text-xs font-semibold uppercase tracking-wider px-4 py-2.5 transition-colors cursor-pointer"
             >
-              <button
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Expand ${project.title}: ${project.category}`}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#102A43] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C83232]"
-              >
-                <Image
-                  src={project.src}
-                  alt={project.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/75 via-[#102A43]/10 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+              Show All {PROJECTS.length} Projects
+            </button>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {filteredProjects.map((project, index) => {
+              const displayTitle = getDisplayTitle(project);
 
-                {/* Top Badge */}
-                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded bg-white/95 backdrop-blur-sm px-2.5 py-1 text-xs font-mono-tech font-semibold text-[#102A43] shadow-sm">
-                  <span className="text-[#C83232]">#{project.code}</span>
-                  <span>{project.title.toUpperCase()}</span>
-                </div>
-
-                {/* Hover Expand Indicator */}
-                <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#102A43]/80 text-white border border-white/25 flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#C83232] transition-all duration-200">
-                  <Expand className="w-4 h-4" aria-hidden="true" />
-                </div>
-
-                {/* Bottom Overlay Label */}
-                <div className="absolute bottom-3.5 left-4 right-4">
-                  <span className="inline-block text-[11px] font-mono-tech uppercase tracking-wider text-white/80">
-                    {project.category}
-                  </span>
-                </div>
-              </button>
-
-              <div className="p-5 flex-1 flex flex-col justify-between bg-white">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-xl font-bold uppercase tracking-tight text-[#102A43]">
-                      {project.title}
-                    </h3>
-                    <span className="text-xs font-semibold text-[#315B7D]">
-                      {project.category}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-[#102A43]/75 leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-[#102A43]/10 flex items-center justify-between">
+              return (
+                <article
+                  key={project.id}
+                  className="group rounded-xl overflow-hidden bg-white border border-[#102A43]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+                >
                   <button
                     type="button"
                     onClick={() => setActiveIndex(index)}
-                    className="text-xs font-semibold uppercase tracking-wider text-[#315B7D] hover:text-[#C83232] transition-colors"
+                    aria-label={`Preview ${displayTitle}`}
+                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#102A43] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C83232] cursor-pointer"
                   >
-                    View Full Photo &rarr;
+                    <ProjectImage
+                      src={project.src}
+                      alt={project.alt}
+                      fallbackLabel={displayTitle}
+                      fill
+                      loading="lazy"
+                      quality={75}
+                      sizes="(max-width: 640px) 94vw, (max-width: 1024px) 47vw, 31vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/75 via-[#102A43]/10 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
+
+                    {/* Top Index Badge */}
+                    <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded bg-white/95 backdrop-blur-sm px-2.5 py-1 text-xs font-mono-tech font-semibold text-[#102A43] shadow-sm">
+                      <span className="text-[#C83232]">#{project.code}</span>
+                      {project.sno && <span>S.NO {project.sno}</span>}
+                    </div>
+
+                    {/* Hover Expand Indicator */}
+                    <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#102A43]/80 text-white border border-white/25 flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#C83232] transition-all duration-200">
+                      <Expand className="w-4 h-4" aria-hidden="true" />
+                    </div>
+
+                    {/* Bottom Tonnage / Duration Pill when present */}
+                    {(project.qty || project.duration) && (
+                      <div className="absolute bottom-3 left-3.5 right-3.5 flex flex-wrap items-center gap-2">
+                        {project.qty && (
+                          <span className="inline-flex items-center gap-1 rounded bg-[#102A43]/85 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono-tech font-medium text-white">
+                            <Scale className="w-3 h-3 text-[#C83232]" aria-hidden="true" />
+                            <span>{project.qty}</span>
+                          </span>
+                        )}
+                        {project.duration && (
+                          <span className="inline-flex items-center gap-1 rounded bg-[#102A43]/85 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono-tech font-medium text-white">
+                            <Clock className="w-3 h-3 text-white/75" aria-hidden="true" />
+                            <span>{project.duration}</span>
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </button>
-                  <span className="font-mono-tech text-[11px] text-[#102A43]/50">
-                    {project.code} / 12
-                  </span>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+
+                  <div className="p-5 flex-1 flex flex-col justify-between bg-white">
+                    <div>
+                      <h3 className="font-display text-xl font-bold tracking-tight text-[#102A43] group-hover:text-[#315B7D] transition-colors leading-snug">
+                        {displayTitle}
+                      </h3>
+
+                      {project.clientName && (
+                        <p className="mt-2.5 text-xs sm:text-sm text-[#102A43]/75 flex items-start gap-2">
+                          <Building2
+                            className="w-4 h-4 text-[#315B7D] shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <span>{project.clientName}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-[#102A43]/10 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveIndex(index)}
+                        className="text-xs font-semibold uppercase tracking-wider text-[#315B7D] hover:text-[#C83232] transition-colors cursor-pointer"
+                      >
+                        View Project &rarr;
+                      </button>
+                      <span className="font-mono-tech text-[11px] text-[#102A43]/50">
+                        {project.code} / {PROJECTS.length}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* Interactive Lightbox Modal */}
+      {/* Interactive Project Details & Image Preview Modal */}
       <AnimatePresence>
         {activeProject && activeIndex !== null && (
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={`${activeProject.title} — ${activeProject.category}`}
+            aria-label={getDisplayTitle(activeProject)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -210,23 +293,25 @@ export default function ProjectsGallery() {
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span className="font-mono-tech text-xs font-semibold bg-[#C83232] text-white px-2.5 py-1 rounded shrink-0">
-                  {activeProject.code} / {PROJECTS.length}
+                  {activeIndex + 1} / {filteredProjects.length}
                 </span>
-                <div className="truncate">
-                  <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight truncate">
-                    {activeProject.title}
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight truncate">
+                    {getDisplayTitle(activeProject)}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/75 truncate">
-                    {activeProject.category}
-                  </p>
+                  {activeProject.clientName && (
+                    <p className="text-xs sm:text-sm text-white/75 truncate">
+                      Client: {activeProject.clientName}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={closeLightbox}
-                aria-label="Close project lightbox"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C83232] text-white border border-white/20 flex items-center justify-center transition-colors shrink-0"
+                aria-label="Close project preview"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C83232] text-white border border-white/20 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -241,7 +326,7 @@ export default function ProjectsGallery() {
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous project image"
-                className="hidden sm:flex absolute left-2 lg:-left-4 z-20 w-11 h-11 rounded-full bg-[#102A43]/85 hover:bg-[#C83232] text-white border border-white/25 items-center justify-center transition-colors shadow-lg"
+                className="hidden sm:flex absolute left-2 lg:-left-4 z-20 w-11 h-11 rounded-full bg-[#102A43]/85 hover:bg-[#C83232] text-white border border-white/25 items-center justify-center transition-colors shadow-lg cursor-pointer"
               >
                 <ChevronLeft className="w-6 h-6" aria-hidden="true" />
               </button>
@@ -251,14 +336,16 @@ export default function ProjectsGallery() {
                 initial={{ opacity: 0.4, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.22 }}
-                className="relative w-full h-full max-h-[70vh] min-h-[280px] sm:min-h-[420px] rounded-xl overflow-hidden bg-black/40 border border-white/15"
+                className="relative w-full h-full max-h-[68vh] min-h-[260px] sm:min-h-[420px] rounded-xl overflow-hidden bg-black/40 border border-white/15"
               >
-                <Image
+                <ProjectImage
                   src={activeProject.src}
                   alt={activeProject.alt}
+                  fallbackLabel={getDisplayTitle(activeProject)}
                   fill
-                  sizes="95vw"
                   priority
+                  quality={88}
+                  sizes="95vw"
                   className="object-contain"
                 />
               </motion.div>
@@ -267,23 +354,38 @@ export default function ProjectsGallery() {
                 type="button"
                 onClick={showNext}
                 aria-label="Next project image"
-                className="hidden sm:flex absolute right-2 lg:-right-4 z-20 w-11 h-11 rounded-full bg-[#102A43]/85 hover:bg-[#C83232] text-white border border-white/25 items-center justify-center transition-colors shadow-lg"
+                className="hidden sm:flex absolute right-2 lg:-right-4 z-20 w-11 h-11 rounded-full bg-[#102A43]/85 hover:bg-[#C83232] text-white border border-white/25 items-center justify-center transition-colors shadow-lg cursor-pointer"
               >
                 <ChevronRight className="w-6 h-6" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Bottom Controls & Description */}
+            {/* Bottom Project Specifications & Controls */}
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mx-auto w-full max-w-6xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/15 text-white"
+              className="mx-auto w-full max-w-6xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-white/15 text-white"
             >
-              <p className="text-xs sm:text-sm text-white/85 max-w-2xl">
-                {activeProject.description}
-              </p>
+              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-white/85">
+                {activeProject.sno && (
+                  <span className="inline-flex items-center gap-1.5 rounded bg-white/10 px-3 py-1.5 font-mono-tech">
+                    S.No: {activeProject.sno}
+                  </span>
+                )}
+                {activeProject.qty && (
+                  <span className="inline-flex items-center gap-1.5 rounded bg-white/10 px-3 py-1.5 font-mono-tech">
+                    <Scale className="w-3.5 h-3.5 text-[#C83232]" aria-hidden="true" />
+                    Qty: {activeProject.qty}
+                  </span>
+                )}
+                {activeProject.duration && (
+                  <span className="inline-flex items-center gap-1.5 rounded bg-white/10 px-3 py-1.5 font-mono-tech">
+                    <Clock className="w-3.5 h-3.5 text-white/75" aria-hidden="true" />
+                    Duration: {activeProject.duration}
+                  </span>
+                )}
+              </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                {/* Mobile prev/next buttons */}
                 <div className="flex sm:hidden items-center gap-2">
                   <button
                     type="button"
@@ -307,7 +409,7 @@ export default function ProjectsGallery() {
 
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello INDHU ENTERPRISES • Rajakal, I am interested in structural steel works similar to ${activeProject.title} (${activeProject.category}).`
+                    `Hello INDHU ENTERPRISES • Rajakal, I am interested in structural steel works similar to ${getDisplayTitle(activeProject)}.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

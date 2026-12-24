@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { CheckCircle2, Compass, Layers } from "lucide-react";
 import { COMPANY_INFO } from "@/data/site";
+import ProjectImage from "@/components/ProjectImage";
 
 const CORE_CAPABILITIES = [
   "Heavy structural steel plate cutting, welding & shop assembly",
@@ -27,11 +27,13 @@ export default function AboutSection() {
           >
             <div className="relative rounded-xl overflow-hidden shadow-xl border border-[#102A43]/10 bg-[#102A43]">
               <div className="relative aspect-[4/3]">
-                <Image
-                  src="/our project 6.png"
-                  alt="Heavy yellow-primed structural steel I-beam framework erected on concrete pedestals"
+                <ProjectImage
+                  src="/projects/project-05.webp"
+                  alt="Multi-tier structural steel industrial framework erected by INDHU ENTERPRISES • Rajakal"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
+                  quality={75}
+                  sizes="(max-width: 1024px) 94vw, 46vw"
                   className="object-cover"
                 />
               </div>
@@ -51,10 +53,12 @@ export default function AboutSection() {
             {/* Secondary inset fabrication photo */}
             <div className="hidden sm:block absolute -bottom-8 -right-4 w-56 rounded-lg overflow-hidden shadow-2xl border-4 border-white bg-white">
               <div className="relative aspect-[4/3]">
-                <Image
-                  src="/our project 3.jpeg"
-                  alt="CNC plasma steel cutting operation at INDHU ENTERPRISES • Rajakal workshop"
+                <ProjectImage
+                  src="/projects/project-34.webp"
+                  alt="Crane hoisting structural steel truss assembly at INDHU ENTERPRISES • Rajakal site"
                   fill
+                  loading="lazy"
+                  quality={75}
                   sizes="240px"
                   className="object-cover"
                 />

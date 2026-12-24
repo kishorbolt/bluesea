@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { buildWhatsAppUrl, SERVICES } from "@/data/site";
+import ProjectImage from "@/components/ProjectImage";
 
 export default function ServicesSection() {
   return (
@@ -54,14 +54,16 @@ export default function ServicesSection() {
                 className={`${colSpanClass} group bg-white rounded-xl overflow-hidden border border-[#102A43]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col`}
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#102A43]">
-                  <Image
+                  <ProjectImage
                     src={service.image}
                     alt={service.imageAlt}
                     fill
+                    loading="lazy"
+                    quality={75}
                     sizes={
                       isTopRow
-                        ? "(max-width: 1024px) 100vw, 50vw"
-                        : "(max-width: 1024px) 100vw, 33vw"
+                        ? "(max-width: 1024px) 94vw, 46vw"
+                        : "(max-width: 1024px) 94vw, 31vw"
                     }
                     className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />

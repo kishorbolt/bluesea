@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowRight, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, COMPANY_INFO } from "@/data/site";
+import ProjectImage from "@/components/ProjectImage";
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
@@ -31,11 +31,12 @@ export default function HeroSection() {
         style={{ y: bgY }}
         className="absolute inset-0 -top-8 -bottom-8 pointer-events-none"
       >
-        <Image
-          src="/our project 1.png"
+        <ProjectImage
+          src="/projects/project-20.webp"
           alt="Wide-span heavy structural steel warehouse framework built by INDHU ENTERPRISES • Rajakal"
           fill
           priority
+          quality={80}
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -132,10 +133,12 @@ export default function HeroSection() {
           >
             <div className="relative rounded-xl bg-white/10 backdrop-blur-md border border-white/20 p-3 shadow-2xl">
               <div className="relative aspect-[16/10] rounded-lg overflow-hidden">
-                <Image
-                  src="/our project 8.png"
+                <ProjectImage
+                  src="/projects/project-07.webp"
                   alt="Long-span tapered steel rafters bolted over wide industrial hall"
                   fill
+                  loading="eager"
+                  quality={75}
                   sizes="(max-width: 1024px) 90vw, 40vw"
                   className="object-cover"
                 />
@@ -153,7 +156,7 @@ export default function HeroSection() {
                     href="#projects"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-[#C83232] hover:bg-[#A82525] px-3 py-1.5 rounded transition-colors shrink-0"
                   >
-                    <span>12 Works</span>
+                    <span>43 Projects</span>
                     <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
@@ -161,10 +164,12 @@ export default function HeroSection() {
 
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-white/15">
-                  <Image
-                    src="/our project 3.jpeg"
-                    alt="CNC plasma plate cutting machine in structural steel workshop"
+                  <ProjectImage
+                    src="/projects/project-01.webp"
+                    alt="Heavy structural steel fabrication bay with overhead crane girder"
                     fill
+                    loading="eager"
+                    quality={75}
                     sizes="(max-width: 1024px) 45vw, 20vw"
                     className="object-cover"
                   />
@@ -173,10 +178,12 @@ export default function HeroSection() {
                   </div>
                 </div>
                 <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-white/15">
-                  <Image
-                    src="/our project 6.png"
-                    alt="Heavy structural steel I-beam framework during site erection"
+                  <ProjectImage
+                    src="/projects/project-32.webp"
+                    alt="Heavy multi-storey structural steel framework during site erection"
                     fill
+                    loading="eager"
+                    quality={75}
                     sizes="(max-width: 1024px) 45vw, 20vw"
                     className="object-cover"
                   />

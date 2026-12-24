@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl } from "@/data/site";
+import ProjectImage from "@/components/ProjectImage";
 
 export default function CtaSection() {
   const discussHref = buildWhatsAppUrl(
@@ -16,10 +16,12 @@ export default function CtaSection() {
       className="relative py-20 sm:py-24 bg-[#102A43] text-white overflow-hidden"
     >
       <div className="absolute inset-0 pointer-events-none">
-        <Image
-          src="/our project 7.png"
-          alt="Heavy structural steel multi-tier building frame"
+        <ProjectImage
+          src="/projects/project-31.webp"
+          alt="Heavy structural steel framework and cantilevered roof bays"
           fill
+          loading="lazy"
+          quality={75}
           sizes="100vw"
           className="object-cover object-center opacity-35"
         />

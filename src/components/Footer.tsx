@@ -9,6 +9,7 @@ import {
   PHONE_HREF,
   SERVICES,
 } from "@/data/site";
+import { LOGO_ASSET_META } from "@/data/imageMeta";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -26,8 +27,13 @@ export default function Footer() {
               <Image
                 src={COMPANY_INFO.logoSrc}
                 alt={COMPANY_INFO.logoAlt}
-                width={220}
-                height={72}
+                width={225}
+                height={75}
+                sizes="(max-width: 640px) 168px, 225px"
+                quality={90}
+                loading="lazy"
+                placeholder="blur"
+                blurDataURL={LOGO_ASSET_META.blurDataURL}
                 className="h-12 w-auto object-contain"
               />
             </div>

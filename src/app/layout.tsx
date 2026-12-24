@@ -58,9 +58,9 @@ export const metadata: Metadata = {
       "Delivering Heavy Structural Steel Fabrication & Erection Works in Kallari Mount, Rajakal, Tamil Nadu with a commitment to quality and precision.",
     images: [
       {
-        url: "/our project 1.png",
-        width: 1600,
-        height: 1200,
+        url: "/projects/project-20.webp",
+        width: 1280,
+        height: 960,
         alt: "INDHU ENTERPRISES • Rajakal — Heavy Structural Steel Framework Project",
       },
     ],
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       "INDHU ENTERPRISES • Rajakal | Heavy Structural Steel Fabrication & Erection",
     description:
       "Heavy Structural Steel Fabrication & Erection Works based in Kallari Mount, Rajakal, Tamil Nadu, India.",
-    images: ["/our project 1.png"],
+    images: ["/projects/project-20.webp"],
   },
   robots: {
     index: true,
@@ -92,7 +92,7 @@ const localBusinessSchema = {
     "Heavy Structural Steel Fabrication & Erection Works specializing in industrial steel structures, steel framework works, and roofing & structural works.",
   url: SITE_URL,
   telephone: PHONE_DISPLAY,
-  image: `${SITE_URL}/our%20project%201.png`,
+  image: `${SITE_URL}/projects/project-20.webp`,
   logo: `${SITE_URL}/indhu%20enterprices%20logo.png`,
   hasMap: GOOGLE_BUSINESS_URL,
   address: {
