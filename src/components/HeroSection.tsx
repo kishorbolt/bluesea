@@ -156,7 +156,7 @@ export default function HeroSection() {
                     href="#projects"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-[#C83232] hover:bg-[#A82525] px-3 py-1.5 rounded transition-colors shrink-0"
                   >
-                    <span>43 Projects</span>
+                    <span>58 Projects</span>
                     <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>

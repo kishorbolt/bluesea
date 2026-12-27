@@ -69,7 +69,7 @@ export default function Navbar() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           <a
-            href="#home"
+            href="/#home"
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#315B7D] rounded"
             aria-label="INDHU ENTERPRISES • Rajakal Home"
           >

@@ -76,7 +76,7 @@ export default function Footer() {
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <a
-                    href="#services"
+                    href="/#services"
                     className="text-white/80 hover:text-white transition-colors"
                   >
                     {service.title}

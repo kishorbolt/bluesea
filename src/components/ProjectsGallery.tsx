@@ -1,47 +1,73 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowRight,
   Building2,
   ChevronLeft,
   ChevronRight,
   Clock,
   Expand,
+  MapPin,
   MessageCircle,
   Scale,
   Search,
   X,
 } from "lucide-react";
-import { buildWhatsAppUrl, PROJECTS, type ProjectItem } from "@/data/site";
+import {
+  buildWhatsAppUrl,
+  PROJECT_CATEGORIES,
+  PROJECTS,
+  type ProjectCategory,
+  type ProjectItem,
+} from "@/data/site";
 import ProjectImage from "@/components/ProjectImage";
 
-function getDisplayTitle(project: ProjectItem): string {
-  if (project.projectName.trim()) {
-    return project.projectName;
-  }
-  return project.sno ? `Project S.No ${project.sno}` : `Project ${project.code}`;
-}
+type CategoryFilter = "All" | ProjectCategory;
 
 export default function ProjectsGallery() {
+  const [selectedCategory, setSelectedCategory] =
+    useState<CategoryFilter>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CategoryFilter, number> = {
+      All: PROJECTS.length,
+      "Industrial & Factory": 0,
+      "Institutional & Education": 0,
+      "Commercial & Infrastructure": 0,
+      "Healthcare & Civic": 0,
+    };
+    for (const p of PROJECTS) {
+      counts[p.category] += 1;
+    }
+    return counts;
+  }, []);
+
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return PROJECTS;
-    return PROJECTS.filter(
-      (p) =>
+    return PROJECTS.filter((p) => {
+      if (selectedCategory !== "All" && p.category !== selectedCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return (
         p.projectName.toLowerCase().includes(q) ||
         p.clientName.toLowerCase().includes(q) ||
+        p.location.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
         p.qty.toLowerCase().includes(q) ||
         p.duration.toLowerCase().includes(q) ||
         p.sno.toLowerCase().includes(q) ||
         p.code.includes(q)
-    );
-  }, [searchQuery]);
+      );
+    });
+  }, [searchQuery, selectedCategory]);
 
   const activeProject: ProjectItem | null =
     activeIndex !== null ? (filteredProjects[activeIndex] ?? null) : null;
@@ -107,6 +133,8 @@ export default function ProjectsGallery() {
     touchStartY.current = null;
   };
 
+  const filterTabs: CategoryFilter[] = ["All", ...PROJECT_CATEGORIES];
+
   return (
     <section id="projects" className="py-20 sm:py-24 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -146,8 +174,8 @@ export default function ProjectsGallery() {
                   setSearchQuery(e.target.value);
                   setActiveIndex(null);
                 }}
-                placeholder="Search project or client..."
-                aria-label="Filter projects by name or client"
+                placeholder="Search project, client, location..."
+                aria-label="Filter projects by name, client, or location"
                 className="w-full rounded-md border border-[#102A43]/15 bg-[#F3F6F8] focus:bg-white pl-10 pr-4 py-2.5 text-sm text-[#102A43] placeholder:text-[#102A43]/45 focus:outline-none focus:ring-2 focus:ring-[#315B7D]/25 focus:border-[#315B7D] transition-colors"
               />
             </div>
@@ -161,111 +189,171 @@ export default function ProjectsGallery() {
           </div>
         </div>
 
+        {/* Category Filter Bar */}
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="mt-8 flex flex-wrap items-center gap-2.5"
+        >
+          {filterTabs.map((tab) => {
+            const isActive = selectedCategory === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  setSelectedCategory(tab);
+                  setActiveIndex(null);
+                }}
+                className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-[#102A43] text-white shadow-sm"
+                    : "bg-[#F3F6F8] text-[#102A43] hover:bg-[#102A43]/10 border border-[#102A43]/10"
+                }`}
+              >
+                <span>{tab === "All" ? "All Projects" : tab}</span>
+                <span
+                  className={`font-mono-tech text-[11px] px-1.5 py-0.5 rounded ${
+                    isActive
+                      ? "bg-[#C83232] text-white"
+                      : "bg-white text-[#102A43]/75"
+                  }`}
+                >
+                  {categoryCounts[tab]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Projects Grid */}
         {filteredProjects.length === 0 ? (
           <div className="mt-12 rounded-xl border border-[#102A43]/10 bg-[#F3F6F8] p-10 text-center">
             <p className="text-base font-semibold text-[#102A43]">
-              No matching projects found for &ldquo;{searchQuery}&rdquo;.
+              No matching projects found.
             </p>
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
+              onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("All");
+              }}
               className="mt-4 inline-flex items-center rounded-md bg-[#102A43] hover:bg-[#315B7D] text-white text-xs font-semibold uppercase tracking-wider px-4 py-2.5 transition-colors cursor-pointer"
             >
               Show All {PROJECTS.length} Projects
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {filteredProjects.map((project, index) => {
-              const displayTitle = getDisplayTitle(project);
-
-              return (
-                <article
-                  key={project.id}
-                  className="group rounded-xl overflow-hidden bg-white border border-[#102A43]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+          <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {filteredProjects.map((project, index) => (
+              <article
+                key={project.id}
+                className="group rounded-xl overflow-hidden bg-white border border-[#102A43]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Preview ${project.projectName}`}
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#102A43] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C83232] cursor-pointer"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(index)}
-                    aria-label={`Preview ${displayTitle}`}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#102A43] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#C83232] cursor-pointer"
-                  >
-                    <ProjectImage
-                      src={project.src}
-                      alt={project.alt}
-                      fallbackLabel={displayTitle}
-                      fill
-                      loading="lazy"
-                      quality={75}
-                      sizes="(max-width: 640px) 94vw, (max-width: 1024px) 47vw, 31vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/75 via-[#102A43]/10 to-transparent opacity-75 group-hover:opacity-90 transition-opacity" />
+                  <ProjectImage
+                    src={project.src}
+                    alt={project.alt}
+                    fallbackLabel={project.projectName}
+                    fill
+                    loading="lazy"
+                    quality={78}
+                    sizes="(max-width: 640px) 94vw, (max-width: 1024px) 47vw, 31vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/80 via-[#102A43]/15 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
-                    {/* Top Index Badge */}
-                    <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded bg-white/95 backdrop-blur-sm px-2.5 py-1 text-xs font-mono-tech font-semibold text-[#102A43] shadow-sm">
-                      <span className="text-[#C83232]">#{project.code}</span>
-                      {project.sno && <span>S.NO {project.sno}</span>}
+                  {/* Top Index Badge */}
+                  <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-2 rounded bg-white/95 backdrop-blur-sm px-2.5 py-1 text-xs font-mono-tech font-semibold text-[#102A43] shadow-sm">
+                    <span className="text-[#C83232]">#{project.code}</span>
+                    {project.sno && <span>S.NO {project.sno}</span>}
+                  </div>
+
+                  {/* Hover Expand Indicator */}
+                  <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#102A43]/80 text-white border border-white/25 flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#C83232] transition-all duration-200">
+                    <Expand className="w-4 h-4" aria-hidden="true" />
+                  </div>
+
+                  {/* Bottom Tonnage / Duration Pill when present */}
+                  {(project.qty || project.duration) && (
+                    <div className="absolute bottom-3 left-3.5 right-3.5 flex flex-wrap items-center gap-2">
+                      {project.qty && (
+                        <span className="inline-flex items-center gap-1 rounded bg-[#102A43]/85 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono-tech font-medium text-white">
+                          <Scale className="w-3 h-3 text-[#C83232]" aria-hidden="true" />
+                          <span>{project.qty}</span>
+                        </span>
+                      )}
+                      {project.duration && (
+                        <span className="inline-flex items-center gap-1 rounded bg-[#102A43]/85 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono-tech font-medium text-white">
+                          <Clock className="w-3 h-3 text-white/75" aria-hidden="true" />
+                          <span>{project.duration}</span>
+                        </span>
+                      )}
                     </div>
+                  )}
+                </button>
 
-                    {/* Hover Expand Indicator */}
-                    <div className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-[#102A43]/80 text-white border border-white/25 flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#C83232] transition-all duration-200">
-                      <Expand className="w-4 h-4" aria-hidden="true" />
-                    </div>
-
-                    {/* Bottom Tonnage / Duration Pill when present */}
-                    {(project.qty || project.duration) && (
-                      <div className="absolute bottom-3 left-3.5 right-3.5 flex flex-wrap items-center gap-2">
-                        {project.qty && (
-                          <span className="inline-flex items-center gap-1 rounded bg-[#102A43]/85 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono-tech font-medium text-white">
-                            <Scale className="w-3 h-3 text-[#C83232]" aria-hidden="true" />
-                            <span>{project.qty}</span>
-                          </span>
-                        )}
-                        {project.duration && (
-                          <span className="inline-flex items-center gap-1 rounded bg-[#102A43]/85 backdrop-blur-sm border border-white/15 px-2.5 py-1 text-[11px] font-mono-tech font-medium text-white">
-                            <Clock className="w-3 h-3 text-white/75" aria-hidden="true" />
-                            <span>{project.duration}</span>
-                          </span>
-                        )}
-                      </div>
-                    )}
-                  </button>
-
-                  <div className="p-5 flex-1 flex flex-col justify-between bg-white">
-                    <div>
-                      <h3 className="font-display text-xl font-bold tracking-tight text-[#102A43] group-hover:text-[#315B7D] transition-colors leading-snug">
-                        {displayTitle}
-                      </h3>
-
-                      {project.clientName && (
-                        <p className="mt-2.5 text-xs sm:text-sm text-[#102A43]/75 flex items-start gap-2">
-                          <Building2
-                            className="w-4 h-4 text-[#315B7D] shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          />
-                          <span>{project.clientName}</span>
-                        </p>
+                <div className="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="inline-block rounded bg-[#F3F6F8] border border-[#102A43]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#315B7D]">
+                        {project.category}
+                      </span>
+                      {project.location && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#102A43]/65">
+                          <MapPin className="w-3 h-3 text-[#C83232]" aria-hidden="true" />
+                          <span>{project.location}</span>
+                        </span>
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#102A43]/10 flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setActiveIndex(index)}
-                        className="text-xs font-semibold uppercase tracking-wider text-[#315B7D] hover:text-[#C83232] transition-colors cursor-pointer"
+                    <h3 className="font-display text-xl font-bold tracking-tight text-[#102A43] group-hover:text-[#315B7D] transition-colors leading-snug">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#315B7D] rounded"
                       >
-                        View Project &rarr;
-                      </button>
-                      <span className="font-mono-tech text-[11px] text-[#102A43]/50">
-                        {project.code} / {PROJECTS.length}
-                      </span>
-                    </div>
+                        {project.projectName}
+                      </Link>
+                    </h3>
+
+                    {project.clientName && (
+                      <p className="mt-2.5 text-xs sm:text-sm text-[#102A43]/75 flex items-start gap-2">
+                        <Building2
+                          className="w-4 h-4 text-[#315B7D] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>{project.clientName}</span>
+                      </p>
+                    )}
                   </div>
-                </article>
-              );
-            })}
+
+                  <div className="mt-4 pt-3 border-t border-[#102A43]/10 flex items-center justify-between gap-2">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#315B7D] hover:text-[#C83232] transition-colors"
+                    >
+                      <span>View Project Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(index)}
+                      className="font-mono-tech text-[11px] font-medium text-[#102A43]/60 hover:text-[#102A43] transition-colors cursor-pointer"
+                    >
+                      Quick Preview
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </div>
@@ -276,7 +364,7 @@ export default function ProjectsGallery() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={getDisplayTitle(activeProject)}
+            aria-label={activeProject.projectName}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -297,13 +385,15 @@ export default function ProjectsGallery() {
                 </span>
                 <div className="min-w-0">
                   <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight truncate">
-                    {getDisplayTitle(activeProject)}
+                    {activeProject.projectName}
                   </h3>
-                  {activeProject.clientName && (
-                    <p className="text-xs sm:text-sm text-white/75 truncate">
-                      Client: {activeProject.clientName}
-                    </p>
-                  )}
+                  <p className="text-xs sm:text-sm text-white/75 truncate">
+                    {activeProject.category}
+                    {activeProject.location ? ` • ${activeProject.location}` : ""}
+                    {activeProject.clientName
+                      ? ` • Client: ${activeProject.clientName}`
+                      : ""}
+                  </p>
                 </div>
               </div>
 
@@ -341,10 +431,10 @@ export default function ProjectsGallery() {
                 <ProjectImage
                   src={activeProject.src}
                   alt={activeProject.alt}
-                  fallbackLabel={getDisplayTitle(activeProject)}
+                  fallbackLabel={activeProject.projectName}
                   fill
                   priority
-                  quality={88}
+                  quality={90}
                   sizes="95vw"
                   className="object-contain"
                 />
@@ -385,7 +475,7 @@ export default function ProjectsGallery() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+              <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 shrink-0">
                 <div className="flex sm:hidden items-center gap-2">
                   <button
                     type="button"
@@ -407,9 +497,18 @@ export default function ProjectsGallery() {
                   </button>
                 </div>
 
+                <Link
+                  href={`/projects/${activeProject.slug}`}
+                  onClick={closeLightbox}
+                  className="inline-flex items-center gap-2 rounded-md bg-white text-[#102A43] hover:bg-[#F3F6F8] text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors"
+                >
+                  <span>Full Details</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+
                 <a
                   href={buildWhatsAppUrl(
-                    `Hello INDHU ENTERPRISES • Rajakal, I am interested in structural steel works similar to ${getDisplayTitle(activeProject)}.`
+                    `Hello INDHU ENTERPRISES • Rajakal, I am interested in structural steel works similar to ${activeProject.projectName}.`
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
