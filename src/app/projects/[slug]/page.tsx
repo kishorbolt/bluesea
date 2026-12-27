@@ -213,41 +213,35 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     </div>
                   )}
 
-                  {project.clientName && (
-                    <div className="py-3.5 flex items-start justify-between gap-4">
-                      <dt className="text-[#102A43]/65 font-medium flex items-center gap-1.5 shrink-0">
-                        <Building2 className="w-4 h-4 text-[#315B7D]" aria-hidden="true" />
-                        <span>Client</span>
-                      </dt>
-                      <dd className="font-semibold text-[#102A43] text-right">
-                        {project.clientName}
-                      </dd>
-                    </div>
-                  )}
+                  <div className="py-3.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#102A43]/65 font-medium flex items-center gap-1.5 shrink-0">
+                      <Building2 className="w-4 h-4 text-[#315B7D]" aria-hidden="true" />
+                      <span>Client Name</span>
+                    </dt>
+                    <dd className="font-semibold text-[#102A43] text-right">
+                      {project.clientName.trim() || "Not specified"}
+                    </dd>
+                  </div>
 
-                  {project.qty && (
-                    <div className="py-3.5 flex items-start justify-between gap-4">
-                      <dt className="text-[#102A43]/65 font-medium flex items-center gap-1.5 shrink-0">
-                        <Scale className="w-4 h-4 text-[#C83232]" aria-hidden="true" />
-                        <span>Steel Quantity</span>
-                      </dt>
-                      <dd className="font-mono-tech font-semibold text-[#102A43] text-right">
-                        {project.qty}
-                      </dd>
-                    </div>
-                  )}
+                  <div className="py-3.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#102A43]/65 font-medium flex items-center gap-1.5 shrink-0">
+                      <Scale className="w-4 h-4 text-[#C83232]" aria-hidden="true" />
+                      <span>Quantity</span>
+                    </dt>
+                    <dd className="font-mono-tech font-semibold text-[#102A43] text-right">
+                      {project.qty.trim() || "Not specified"}
+                    </dd>
+                  </div>
 
-                  {project.duration && (
-                    <div className="py-3.5 flex items-start justify-between gap-4">
-                      <dt className="text-[#102A43]/65 font-medium flex items-center gap-1.5 shrink-0">
-                        <Clock className="w-4 h-4 text-[#315B7D]" aria-hidden="true" />
-                        <span>Duration</span>
-                      </dt>
-                      <dd className="font-mono-tech font-semibold text-[#102A43] text-right">
-                        {project.duration}
-                      </dd>
-                    </div>
-                  )}
+                  <div className="py-3.5 flex items-start justify-between gap-4">
+                    <dt className="text-[#102A43]/65 font-medium flex items-center gap-1.5 shrink-0">
+                      <Clock className="w-4 h-4 text-[#315B7D]" aria-hidden="true" />
+                      <span>Duration</span>
+                    </dt>
+                    <dd className="font-mono-tech font-semibold text-[#102A43] text-right">
+                      {project.duration.trim() || "Not specified"}
+                    </dd>
+                  </div>
                 </dl>
 
                 <div className="mt-7 pt-6 border-t border-[#102A43]/10 flex flex-col gap-3">
