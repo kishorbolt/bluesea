@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import {
   buildWhatsAppUrl,
@@ -56,12 +57,12 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-white/80 hover:text-white transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -75,12 +76,12 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.map((service) => (
                 <li key={service.id}>
-                  <a
+                  <Link
                     href="/#services"
                     className="text-white/80 hover:text-white transition-colors"
                   >
                     {service.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

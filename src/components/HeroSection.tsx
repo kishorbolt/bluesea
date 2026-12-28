@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, COMPANY_INFO } from "@/data/site";
 import ProjectImage from "@/components/ProjectImage";
 
@@ -124,74 +124,29 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Architectural Showcase Cards */}
+          {/* Right Architectural Project Showcase */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
-            className="lg:col-span-5 hidden md:block"
+            className="lg:col-span-5 block"
           >
             <div className="relative rounded-xl bg-white/10 backdrop-blur-md border border-white/20 p-3 shadow-2xl">
-              <div className="relative aspect-[16/10] rounded-lg overflow-hidden">
+              <a
+                href="#projects"
+                aria-label="Explore all 58 structural steel projects"
+                className="block relative aspect-[4/3] rounded-lg overflow-hidden bg-[#102A43] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C83232]"
+              >
                 <ProjectImage
-                  src="/projects/project-07.webp"
-                  alt="Long-span tapered steel rafters bolted over wide industrial hall"
+                  src="/1stpageprojects.png"
+                  alt="INDHU ENTERPRISES • Rajakal project showcase featuring Wide-Span Steel Portal Framing, Precision Fabrication, and Heavy Steel Erection"
                   fill
                   loading="eager"
-                  quality={75}
-                  sizes="(max-width: 1024px) 90vw, 40vw"
-                  className="object-cover"
+                  quality={88}
+                  sizes="(max-width: 1024px) 92vw, 42vw"
+                  className="object-contain"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
-                  <div>
-                    <span className="font-mono-tech text-[11px] uppercase tracking-widest text-white/80 block">
-                      Industrial Engineering
-                    </span>
-                    <span className="text-sm font-semibold text-white">
-                      Wide-Span Steel Portal Framing
-                    </span>
-                  </div>
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-[#C83232] hover:bg-[#A82525] px-3 py-1.5 rounded transition-colors shrink-0"
-                  >
-                    <span>58 Projects</span>
-                    <ArrowDownRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-white/15">
-                  <ProjectImage
-                    src="/projects/project-01.webp"
-                    alt="Heavy structural steel fabrication bay with overhead crane girder"
-                    fill
-                    loading="eager"
-                    quality={75}
-                    sizes="(max-width: 1024px) 45vw, 20vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-[#102A43]/80 px-2.5 py-1.5 text-[11px] font-medium text-white">
-                    Precision Fabrication
-                  </div>
-                </div>
-                <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-white/15">
-                  <ProjectImage
-                    src="/projects/project-32.webp"
-                    alt="Heavy multi-storey structural steel framework during site erection"
-                    fill
-                    loading="eager"
-                    quality={75}
-                    sizes="(max-width: 1024px) 45vw, 20vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-[#102A43]/80 px-2.5 py-1.5 text-[11px] font-medium text-white">
-                    Heavy Steel Erection
-                  </div>
-                </div>
-              </div>
+              </a>
             </div>
           </motion.div>
         </div>

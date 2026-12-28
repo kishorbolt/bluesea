@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle2, Compass, Layers } from "lucide-react";
+import { CheckCircle2, Layers } from "lucide-react";
 import { COMPANY_INFO } from "@/data/site";
 import ProjectImage from "@/components/ProjectImage";
 
@@ -26,15 +26,15 @@ export default function AboutSection() {
             className="lg:col-span-6 relative"
           >
             <div className="relative rounded-xl overflow-hidden shadow-xl border border-[#102A43]/10 bg-[#102A43]">
-              <div className="relative aspect-[4/3]">
+              <div className="relative aspect-video">
                 <ProjectImage
-                  src="/projects/project-05.webp"
-                  alt="Multi-tier structural steel industrial framework erected by INDHU ENTERPRISES • Rajakal"
+                  src="/aboutus-indhu-v2.png"
+                  alt="INDHU ENTERPRISES • Rajakal heavy structural steel fabrication facility and engineering team"
                   fill
                   loading="lazy"
-                  quality={75}
+                  quality={85}
                   sizes="(max-width: 1024px) 94vw, 46vw"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               </div>
               <div className="bg-[#102A43] text-white px-6 py-4 flex items-center justify-between gap-4">
@@ -47,25 +47,6 @@ export default function AboutSection() {
                   </p>
                 </div>
                 <Layers className="w-6 h-6 text-[#C83232] shrink-0" aria-hidden="true" />
-              </div>
-            </div>
-
-            {/* Secondary inset fabrication photo */}
-            <div className="hidden sm:block absolute -bottom-8 -right-4 w-56 rounded-lg overflow-hidden shadow-2xl border-4 border-white bg-white">
-              <div className="relative aspect-[4/3]">
-                <ProjectImage
-                  src="/projects/project-34.webp"
-                  alt="Crane hoisting structural steel truss assembly at INDHU ENTERPRISES • Rajakal site"
-                  fill
-                  loading="lazy"
-                  quality={75}
-                  sizes="240px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="px-3 py-2 bg-[#F3F6F8] text-[11px] font-semibold text-[#102A43] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[#315B7D]" aria-hidden="true" />
-                <span>Shop Fabrication Precision</span>
               </div>
             </div>
           </motion.div>

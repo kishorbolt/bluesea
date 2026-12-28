@@ -182,15 +182,15 @@ export default function ContactSection() {
                 rel="noopener noreferrer"
                 className="rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white p-5 shadow-md flex items-center justify-between gap-4 transition-colors group"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 min-w-0">
                   <div className="w-11 h-11 rounded-lg bg-[#C83232] text-white flex items-center justify-center shrink-0">
                     <MessageCircle className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono-tech text-xs uppercase tracking-wider text-white/75">
                       WhatsApp Direct
                     </p>
-                    <p className="mt-0.5 text-base font-bold text-white">
+                    <p className="mt-0.5 text-sm sm:text-base font-bold text-white truncate">
                       Chat on WhatsApp ({PHONE_DISPLAY})
                     </p>
                   </div>

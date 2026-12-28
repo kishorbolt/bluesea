@@ -365,7 +365,7 @@ export default function ProjectsGallery() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="mx-auto w-full max-w-5xl rounded-2xl bg-[#102A43] border border-white/15 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+              className="mx-auto w-full max-w-5xl rounded-2xl bg-[#102A43] border border-white/15 shadow-2xl overflow-y-auto flex flex-col max-h-[92vh]"
             >
               {/* Top Popup Header */}
               <div className="px-4 sm:px-6 py-4 border-b border-white/15 flex items-center justify-between gap-4 text-white">
@@ -409,7 +409,7 @@ export default function ProjectsGallery() {
                   initial={{ opacity: 0.4, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.22 }}
-                  className="relative w-full h-[42vh] sm:h-[52vh]"
+                  className="relative w-full h-[32vh] sm:h-[50vh]"
                 >
                   <ProjectImage
                     src={activeProject.src}

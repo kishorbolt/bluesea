@@ -53,13 +53,13 @@ export default function ServicesSection() {
                 transition={{ duration: 0.5, delay: index * 0.06 }}
                 className={`${colSpanClass} group bg-white rounded-xl overflow-hidden border border-[#102A43]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col`}
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#102A43]">
+                <div className="relative aspect-video overflow-hidden bg-[#102A43]">
                   <ProjectImage
                     src={service.image}
                     alt={service.imageAlt}
                     fill
                     loading="lazy"
-                    quality={75}
+                    quality={85}
                     sizes={
                       isTopRow
                         ? "(max-width: 1024px) 94vw, 46vw"
@@ -67,8 +67,7 @@ export default function ServicesSection() {
                     }
                     className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/70 via-[#102A43]/15 to-transparent" />
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm text-[#102A43] px-3 py-1 rounded text-xs font-mono-tech font-semibold shadow-sm">
+                  <div className="absolute top-3 right-3 inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm text-[#102A43] px-3 py-1 rounded text-xs font-mono-tech font-semibold shadow-sm">
                     <span className="text-[#C83232]">{service.number}</span>
                     <span>SERVICE</span>
                   </div>

@@ -296,5 +296,40 @@ export const PROJECT_ASSET_META: Record<string, ImageAssetMeta> = {
     "width": 1600,
     "height": 900,
     "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoQAAkAAwBSJQBfnBtmFGQwAP7zgfMaYaehe9T/etORynGmUnKF4yFwDN324l1ri0v4AAAA"
+  },
+  "/service1.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkAAwBSJYwCsADOeECSlgAA/vED8fRgOtzbmDf3pYvImZz5x8sciN5AynjwEXt7Lm67ULYP+ZyzexjnoCFIAAA="
+  },
+  "/service2.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAkAAwBSJQBOgB3uD+DwAP7p427NoZMN4A4jctkqdumQmpwP+jn6ycjovp90ZJlPgYr6H+qTmB4TaE3QgAAA"
+  },
+  "/service3.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAkAAwBSJZACdADpLv4Zr+YAAP7p4w7xKyf162cYDc00pXIkiK3JTi5irPOUNlYYPl7u0EXjcsAAC0d0CiLagKNKAAAA"
+  },
+  "/service4.png": {
+    "width": 1671,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAkAAwBSJYgCdAEXb2yRpaQAAP7p401K/GxK8t7N03PPfCJpYIXArk3j77TKLK/0CUvLAAAs1ZbAGBAe6AAA"
+  },
+  "/service5.png": {
+    "width": 1671,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAQCdASoQAAkAAwBSJaACdADQJeqAAP7p7sealE9RLBUZ+evMGNj8td3CGkQRT0DSVu0KUTkJNzIJzQgxLjAUIEl0RbVK8+pVKgAA"
+  },
+  "/aboutus-indhu-v2.png": {
+    "width": 1672,
+    "height": 941,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAkAAwBSJbACdAEWhPdKVswAAN/NbyhYwE9/FwFd/jl6wBxmNQGJDlgnmFQbLgpgzrRNfVNmnQNdxV2KoBX4xMVZE3qI3sOOOj8dq44iEiAA"
+  },
+  "/1stpageprojects.png": {
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAwAAwBSJagCdAEfUeC7h3KAAP2cTFkAfN/uaMydxjw0X0pxvXolFg1FMhLEB4YMh87ttgHaujb58qaXT4R3ZwDJNeAA"
   }
 };

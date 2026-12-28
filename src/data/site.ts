@@ -74,9 +74,9 @@ export const SERVICES: ServiceItem[] = [
       "Built-up I-sections, columns & trusses",
       "Dimensional accuracy & shop fit-up checks",
     ],
-    image: "/projects/project-08.webp",
+    image: "/service1.png",
     imageAlt:
-      "Heavy structural steel columns and multi-tier frame during fabrication and assembly",
+      "Heavy Structural Steel Fabrication — CNC plate cutting, built-up I-sections, and welding at INDHU ENTERPRISES • Rajakal",
   },
   {
     id: "structural-steel-erection",
@@ -89,9 +89,9 @@ export const SERVICES: ServiceItem[] = [
       "Plumb, level & torque alignment control",
       "Coordinated site rigging & sequencing",
     ],
-    image: "/projects/project-39.webp",
+    image: "/service2.png",
     imageAlt:
-      "Heavy cantilever structural steel canopy and multi-bay framework during erection",
+      "Structural Steel Erection — mobile crane hoisting and multi-storey steel assembly by INDHU ENTERPRISES • Rajakal",
   },
   {
     id: "industrial-steel-structures",
@@ -104,9 +104,9 @@ export const SERVICES: ServiceItem[] = [
       "Equipment support towers & utility bays",
       "Durable protective primer & finish coats",
     ],
-    image: "/projects/project-17.webp",
+    image: "/service3.png",
     imageAlt:
-      "Wide-span industrial structural steel bridge and plant framework",
+      "End-to-End Structural Steelworks for industrial plants, workshops, and wide-span sheds by INDHU ENTERPRISES • Rajakal",
   },
   {
     id: "steel-framework-works",
@@ -119,9 +119,9 @@ export const SERVICES: ServiceItem[] = [
       "Multi-level steel column & beam grids",
       "Structural extensions & retrofit framing",
     ],
-    image: "/projects/project-23.webp",
+    image: "/service4.png",
     imageAlt:
-      "Multi-level architectural tubular steel truss and column framework",
+      "Steel Framework Works — portal frames, mezzanine systems, and multi-level steel grids by INDHU ENTERPRISES • Rajakal",
   },
   {
     id: "roofing-structural-works",
@@ -134,9 +134,9 @@ export const SERVICES: ServiceItem[] = [
       "Purlin, bracing & skylight integration",
       "Industrial roofing & side cladding",
     ],
-    image: "/projects/project-43.webp",
+    image: "/service5.png",
     imageAlt:
-      "Wide-span industrial steel roof framework and structural shed assembly",
+      "Roofing & Structural Works — steel roof trusses, purlins, and industrial cladding by INDHU ENTERPRISES • Rajakal",
   },
 ];
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import {
@@ -68,7 +69,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <a
+          <Link
             href="/#home"
             className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#315B7D] rounded"
             aria-label="INDHU ENTERPRISES • Rajakal Home"
@@ -85,7 +86,7 @@ export default function Navbar() {
               priority
               className="h-12 sm:h-14 w-auto object-contain"
             />
-          </a>
+          </Link>
 
           {/* Desktop links */}
           <nav
@@ -93,14 +94,14 @@ export default function Navbar() {
             className="hidden lg:flex items-center gap-8"
           >
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="relative text-sm font-semibold tracking-wide text-[#102A43] hover:text-[#315B7D] transition-colors py-2 group"
               >
                 {item.label}
                 <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#C83232] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200" />
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -149,14 +150,14 @@ export default function Navbar() {
                 className="px-4 py-5 flex flex-col gap-1"
               >
                 {NAV_LINKS.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className="px-3 py-3 rounded-md text-base font-semibold text-[#102A43] hover:bg-[#F3F6F8] hover:text-[#315B7D] transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ))}
 
                 <div className="mt-4 pt-4 border-t border-[#102A43]/10 flex flex-col gap-2.5">
